@@ -2,7 +2,6 @@
 #include <vector>
 using namespace std;
 
-
 bool linearSearch(const vector<int>& arr, int key, int& comparisons) {
     comparisons = 0;
 
@@ -12,6 +11,7 @@ bool linearSearch(const vector<int>& arr, int key, int& comparisons) {
             return true;
         }
     }
+
     return false;
 }
 
@@ -24,6 +24,7 @@ int main() {
         cin >> n;
 
         vector<int> arr(n);
+
         for (int i = 0; i < n; i++) {
             cin >> arr[i];
         }
@@ -31,14 +32,13 @@ int main() {
         int key;
         cin >> key;
 
-        int comparisons = 0;
+        int comparisons;
         bool isPresent = linearSearch(arr, key, comparisons);
 
-        if (isPresent) {
+        if (isPresent)
             cout << "Present " << comparisons << endl;
-        } else {
+        else
             cout << "Not Present " << comparisons << endl;
-        }
     }
 
     return 0;
